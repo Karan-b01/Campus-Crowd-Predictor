@@ -300,7 +300,7 @@ ENTRYPOINT ["streamlit", "run", "app/app.py", "--server.port=8501", "--server.ad
 
 ## 🏛️ Project Metadata & Author
 
-* **Author:** Karan ([@karan-b01](https://github.com/karan-b01))
+* **Author:** Karan ([@Karan-b01](https://github.com/Karan-b01))
 * **Initiative:** AWS Student Builder Group
 * **Institution:** Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India
 * **Domain:** Applied Machine Learning, Cloud Architecture & Operations Analytics
