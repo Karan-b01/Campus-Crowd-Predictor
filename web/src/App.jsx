@@ -11,7 +11,7 @@ import LiveForecast from "./pages/LiveForecast.jsx";
 import ModelPerformance from "./pages/ModelPerformance.jsx";
 import WeeklyPlanner from "./pages/WeeklyPlanner.jsx";
 
-const INTRO_KEY = "campuspulse_intro_seen_v1";
+const INTRO_KEY = "campuspulse_intro_seen_v2";
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
