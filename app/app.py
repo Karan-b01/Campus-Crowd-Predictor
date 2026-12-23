@@ -35,6 +35,7 @@ try:
         render_temperature_scatter_chart,
     )
     from app.components.gauge import render_peak_gauge
+    from app.components.intro import show_intro
     from app.components.kpi_cards import render_kpi_hero
     from app.utils import (
         compute_prediction_drivers,
@@ -60,6 +61,7 @@ except (ImportError, ModuleNotFoundError):
         render_temperature_scatter_chart,
     )
     from components.gauge import render_peak_gauge
+    from components.intro import show_intro
     from components.kpi_cards import render_kpi_hero
 
     from utils import (
@@ -80,6 +82,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Play one-time animated intro curtain per browser session
+show_intro()
 
 # -----------------------------------------------------------------------------
 # Style Injection
