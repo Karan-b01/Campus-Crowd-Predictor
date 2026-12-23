@@ -1,0 +1,3450 @@
+{
+  "library": {
+    "key": "library",
+    "label": "Library",
+    "is_simulated": true,
+    "description": "Simulated university main library (~150 typical peak readers)",
+    "rows": 11637,
+    "train_rows": 8145,
+    "val_rows": 1745,
+    "test_rows": 1747,
+    "best_model": "Gradient Boosting",
+    "model_path": "library_best_pipeline.joblib",
+    "crowd_levels": {
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "method": "training target terciles",
+      "low_max": 11.0,
+      "medium_max": 55.0,
+      "typical_peak": 138.0
+    },
+    "interval_80": {
+      "lower_residual": -10.43,
+      "upper_residual": 7.97
+    },
+    "baseline_val_mae": 12.349,
+    "test_metrics": {
+      "MAE": 5.799,
+      "RMSE": 8.888,
+      "R2": 0.971,
+      "SMAPE": 33.68
+    },
+    "model_comparison": [
+      {
+        "model": "Day/Hour Baseline",
+        "val_mae": 12.349,
+        "val_rmse": 18.311,
+        "val_r2": 0.854,
+        "val_smape": 42.13
+      },
+      {
+        "model": "Linear Regression",
+        "val_mae": 16.689,
+        "val_rmse": 21.109,
+        "val_r2": 0.806,
+        "val_smape": 61.48
+      },
+      {
+        "model": "Random Forest",
+        "val_mae": 5.876,
+        "val_rmse": 9.009,
+        "val_r2": 0.965,
+        "val_smape": 28.9
+      },
+      {
+        "model": "Gradient Boosting",
+        "val_mae": 5.506,
+        "val_rmse": 8.369,
+        "val_r2": 0.97,
+        "val_smape": 27.96
+      }
+    ],
+    "error_by_hour": [
+      {
+        "hour": 0,
+        "mae": 1.38,
+        "mean_actual": 3.35,
+        "mean_prediction": 3.2,
+        "rows": 75
+      },
+      {
+        "hour": 1,
+        "mae": 1.38,
+        "mean_actual": 2.41,
+        "mean_prediction": 2.86,
+        "rows": 74
+      },
+      {
+        "hour": 2,
+        "mae": 1.44,
+        "mean_actual": 2.5,
+        "mean_prediction": 3.05,
+        "rows": 74
+      },
+      {
+        "hour": 3,
+        "mae": 1.77,
+        "mean_actual": 3.12,
+        "mean_prediction": 3.36,
+        "rows": 74
+      },
+      {
+        "hour": 4,
+        "mae": 1.52,
+        "mean_actual": 2.87,
+        "mean_prediction": 3.33,
+        "rows": 67
+      },
+      {
+        "hour": 5,
+        "mae": 1.42,
+        "mean_actual": 3.88,
+        "mean_prediction": 3.45,
+        "rows": 69
+      },
+      {
+        "hour": 6,
+        "mae": 1.56,
+        "mean_actual": 3.89,
+        "mean_prediction": 3.5,
+        "rows": 71
+      },
+      {
+        "hour": 7,
+        "mae": 2.03,
+        "mean_actual": 12.67,
+        "mean_prediction": 12.81,
+        "rows": 70
+      },
+      {
+        "hour": 8,
+        "mae": 2.25,
+        "mean_actual": 24.66,
+        "mean_prediction": 24.98,
+        "rows": 70
+      },
+      {
+        "hour": 9,
+        "mae": 3.57,
+        "mean_actual": 38.11,
+        "mean_prediction": 39.05,
+        "rows": 73
+      },
+      {
+        "hour": 10,
+        "mae": 5.1,
+        "mean_actual": 52.38,
+        "mean_prediction": 53.34,
+        "rows": 72
+      },
+      {
+        "hour": 11,
+        "mae": 6.1,
+        "mean_actual": 67.19,
+        "mean_prediction": 65.68,
+        "rows": 72
+      },
+      {
+        "hour": 12,
+        "mae": 6.56,
+        "mean_actual": 76.92,
+        "mean_prediction": 76.08,
+        "rows": 72
+      },
+      {
+        "hour": 13,
+        "mae": 8.25,
+        "mean_actual": 81.74,
+        "mean_prediction": 82.35,
+        "rows": 72
+      },
+      {
+        "hour": 14,
+        "mae": 7.63,
+        "mean_actual": 87.75,
+        "mean_prediction": 88.24,
+        "rows": 72
+      },
+      {
+        "hour": 15,
+        "mae": 7.52,
+        "mean_actual": 91.75,
+        "mean_prediction": 92.24,
+        "rows": 72
+      },
+      {
+        "hour": 16,
+        "mae": 9.99,
+        "mean_actual": 96.96,
+        "mean_prediction": 96.71,
+        "rows": 74
+      },
+      {
+        "hour": 17,
+        "mae": 10.41,
+        "mean_actual": 101.62,
+        "mean_prediction": 101.66,
+        "rows": 74
+      },
+      {
+        "hour": 18,
+        "mae": 9.25,
+        "mean_actual": 104.31,
+        "mean_prediction": 106.38,
+        "rows": 74
+      },
+      {
+        "hour": 19,
+        "mae": 9.59,
+        "mean_actual": 106.08,
+        "mean_prediction": 109.41,
+        "rows": 74
+      },
+      {
+        "hour": 20,
+        "mae": 10.31,
+        "mean_actual": 104.71,
+        "mean_prediction": 104.33,
+        "rows": 75
+      },
+      {
+        "hour": 21,
+        "mae": 8.25,
+        "mean_actual": 95.97,
+        "mean_prediction": 98.15,
+        "rows": 75
+      },
+      {
+        "hour": 22,
+        "mae": 7.81,
+        "mean_actual": 80.53,
+        "mean_prediction": 83.34,
+        "rows": 75
+      },
+      {
+        "hour": 23,
+        "mae": 5.97,
+        "mean_actual": 56.05,
+        "mean_prediction": 58.35,
+        "rows": 75
+      }
+    ],
+    "actual_vs_predicted": [
+      {
+        "actual": 20.0,
+        "predicted": 29.3,
+        "hour": 20
+      },
+      {
+        "actual": 2.0,
+        "predicted": 3.5,
+        "hour": 3
+      },
+      {
+        "actual": 46.0,
+        "predicted": 52.9,
+        "hour": 10
+      },
+      {
+        "actual": 90.0,
+        "predicted": 98.7,
+        "hour": 17
+      },
+      {
+        "actual": 0.0,
+        "predicted": 3.8,
+        "hour": 1
+      },
+      {
+        "actual": 35.0,
+        "predicted": 34.7,
+        "hour": 9
+      },
+      {
+        "actual": 87.0,
+        "predicted": 91.1,
+        "hour": 16
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.0,
+        "hour": 0
+      },
+      {
+        "actual": 28.0,
+        "predicted": 25.7,
+        "hour": 8
+      },
+      {
+        "actual": 94.0,
+        "predicted": 89.2,
+        "hour": 15
+      },
+      {
+        "actual": 93.0,
+        "predicted": 96.8,
+        "hour": 22
+      },
+      {
+        "actual": 19.0,
+        "predicted": 13.2,
+        "hour": 7
+      },
+      {
+        "actual": 86.0,
+        "predicted": 82.3,
+        "hour": 14
+      },
+      {
+        "actual": 107.0,
+        "predicted": 102.8,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 3.2,
+        "hour": 6
+      },
+      {
+        "actual": 56.0,
+        "predicted": 65.0,
+        "hour": 13
+      },
+      {
+        "actual": 98.0,
+        "predicted": 84.9,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.0,
+        "hour": 5
+      },
+      {
+        "actual": 31.0,
+        "predicted": 34.0,
+        "hour": 12
+      },
+      {
+        "actual": 38.0,
+        "predicted": 38.5,
+        "hour": 19
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.4,
+        "hour": 2
+      },
+      {
+        "actual": 21.0,
+        "predicted": 22.4,
+        "hour": 10
+      },
+      {
+        "actual": 54.0,
+        "predicted": 48.6,
+        "hour": 17
+      },
+      {
+        "actual": 0.0,
+        "predicted": 3.1,
+        "hour": 0
+      },
+      {
+        "actual": 41.0,
+        "predicted": 33.9,
+        "hour": 9
+      },
+      {
+        "actual": 103.0,
+        "predicted": 89.8,
+        "hour": 16
+      },
+      {
+        "actual": 71.0,
+        "predicted": 68.0,
+        "hour": 23
+      },
+      {
+        "actual": 16.0,
+        "predicted": 14.0,
+        "hour": 7
+      },
+      {
+        "actual": 82.0,
+        "predicted": 86.6,
+        "hour": 14
+      },
+      {
+        "actual": 113.0,
+        "predicted": 107.8,
+        "hour": 21
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.2,
+        "hour": 4
+      },
+      {
+        "actual": 82.0,
+        "predicted": 94.7,
+        "hour": 12
+      },
+      {
+        "actual": 104.0,
+        "predicted": 132.7,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.6,
+        "hour": 2
+      },
+      {
+        "actual": 52.0,
+        "predicted": 63.3,
+        "hour": 10
+      },
+      {
+        "actual": 109.0,
+        "predicted": 123.5,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.4,
+        "hour": 0
+      },
+      {
+        "actual": 17.0,
+        "predicted": 13.5,
+        "hour": 7
+      },
+      {
+        "actual": 83.0,
+        "predicted": 82.1,
+        "hour": 15
+      },
+      {
+        "actual": 87.0,
+        "predicted": 89.2,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.2,
+        "hour": 5
+      },
+      {
+        "actual": 41.0,
+        "predicted": 46.1,
+        "hour": 13
+      },
+      {
+        "actual": 38.0,
+        "predicted": 32.4,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.8,
+        "hour": 3
+      },
+      {
+        "actual": 48.0,
+        "predicted": 44.9,
+        "hour": 12
+      },
+      {
+        "actual": 52.0,
+        "predicted": 51.5,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.8,
+        "hour": 2
+      },
+      {
+        "actual": 110.0,
+        "predicted": 106.6,
+        "hour": 13
+      },
+      {
+        "actual": 128.0,
+        "predicted": 136.6,
+        "hour": 21
+      },
+      {
+        "actual": 6.0,
+        "predicted": 4.3,
+        "hour": 4
+      },
+      {
+        "actual": 105.0,
+        "predicted": 80.8,
+        "hour": 11
+      },
+      {
+        "actual": 120.0,
+        "predicted": 136.6,
+        "hour": 19
+      },
+      {
+        "actual": 2.0,
+        "predicted": 3.8,
+        "hour": 2
+      },
+      {
+        "actual": 48.0,
+        "predicted": 49.1,
+        "hour": 9
+      },
+      {
+        "actual": 103.0,
+        "predicted": 121.0,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.8,
+        "hour": 0
+      },
+      {
+        "actual": 17.0,
+        "predicted": 16.4,
+        "hour": 7
+      },
+      {
+        "actual": 107.0,
+        "predicted": 105.0,
+        "hour": 14
+      },
+      {
+        "actual": 94.0,
+        "predicted": 115.3,
+        "hour": 22
+      },
+      {
+        "actual": 5.0,
+        "predicted": 3.6,
+        "hour": 5
+      },
+      {
+        "actual": 67.0,
+        "predicted": 76.2,
+        "hour": 12
+      },
+      {
+        "actual": 100.0,
+        "predicted": 103.7,
+        "hour": 20
+      },
+      {
+        "actual": 4.0,
+        "predicted": 1.2,
+        "hour": 3
+      },
+      {
+        "actual": 26.0,
+        "predicted": 26.0,
+        "hour": 10
+      },
+      {
+        "actual": 46.0,
+        "predicted": 53.4,
+        "hour": 18
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.5,
+        "hour": 1
+      },
+      {
+        "actual": 15.0,
+        "predicted": 10.3,
+        "hour": 8
+      },
+      {
+        "actual": 49.0,
+        "predicted": 62.0,
+        "hour": 15
+      },
+      {
+        "actual": 8.0,
+        "predicted": 7.4,
+        "hour": 23
+      },
+      {
+        "actual": 5.0,
+        "predicted": 4.0,
+        "hour": 6
+      },
+      {
+        "actual": 101.0,
+        "predicted": 91.9,
+        "hour": 13
+      },
+      {
+        "actual": 136.0,
+        "predicted": 125.8,
+        "hour": 21
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.2,
+        "hour": 4
+      },
+      {
+        "actual": 77.0,
+        "predicted": 83.5,
+        "hour": 11
+      },
+      {
+        "actual": 122.0,
+        "predicted": 141.5,
+        "hour": 18
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.7,
+        "hour": 2
+      },
+      {
+        "actual": 43.0,
+        "predicted": 49.5,
+        "hour": 9
+      },
+      {
+        "actual": 95.0,
+        "predicted": 114.7,
+        "hour": 16
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.8,
+        "hour": 0
+      },
+      {
+        "actual": 16.0,
+        "predicted": 15.9,
+        "hour": 7
+      },
+      {
+        "actual": 117.0,
+        "predicted": 136.2,
+        "hour": 20
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.4,
+        "hour": 4
+      },
+      {
+        "actual": 54.0,
+        "predicted": 67.4,
+        "hour": 11
+      },
+      {
+        "actual": 109.0,
+        "predicted": 96.5,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 1
+      },
+      {
+        "actual": 19.0,
+        "predicted": 18.6,
+        "hour": 9
+      },
+      {
+        "actual": 49.0,
+        "predicted": 58.8,
+        "hour": 16
+      },
+      {
+        "actual": 9.0,
+        "predicted": 4.9,
+        "hour": 23
+      },
+      {
+        "actual": 57.0,
+        "predicted": 52.0,
+        "hour": 13
+      },
+      {
+        "actual": 34.0,
+        "predicted": 36.8,
+        "hour": 20
+      },
+      {
+        "actual": 2.0,
+        "predicted": 3.7,
+        "hour": 3
+      },
+      {
+        "actual": 90.0,
+        "predicted": 103.4,
+        "hour": 15
+      },
+      {
+        "actual": 93.0,
+        "predicted": 100.2,
+        "hour": 22
+      },
+      {
+        "actual": 6.0,
+        "predicted": 3.9,
+        "hour": 5
+      },
+      {
+        "actual": 95.0,
+        "predicted": 93.1,
+        "hour": 12
+      },
+      {
+        "actual": 161.0,
+        "predicted": 139.2,
+        "hour": 20
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.4,
+        "hour": 3
+      },
+      {
+        "actual": 73.0,
+        "predicted": 69.1,
+        "hour": 10
+      },
+      {
+        "actual": 137.0,
+        "predicted": 150.9,
+        "hour": 18
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.4,
+        "hour": 1
+      },
+      {
+        "actual": 27.0,
+        "predicted": 30.9,
+        "hour": 8
+      },
+      {
+        "actual": 101.0,
+        "predicted": 115.2,
+        "hour": 16
+      },
+      {
+        "actual": 78.0,
+        "predicted": 79.3,
+        "hour": 23
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.5,
+        "hour": 6
+      },
+      {
+        "actual": 82.0,
+        "predicted": 82.3,
+        "hour": 13
+      },
+      {
+        "actual": 101.0,
+        "predicted": 98.8,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.2,
+        "hour": 4
+      },
+      {
+        "actual": 28.0,
+        "predicted": 33.2,
+        "hour": 11
+      },
+      {
+        "actual": 50.0,
+        "predicted": 46.0,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.6,
+        "hour": 2
+      },
+      {
+        "actual": 25.0,
+        "predicted": 27.6,
+        "hour": 10
+      },
+      {
+        "actual": 61.0,
+        "predicted": 64.0,
+        "hour": 17
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.6,
+        "hour": 1
+      },
+      {
+        "actual": 57.0,
+        "predicted": 50.0,
+        "hour": 9
+      },
+      {
+        "actual": 106.0,
+        "predicted": 120.9,
+        "hour": 16
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.0,
+        "hour": 0
+      },
+      {
+        "actual": 16.0,
+        "predicted": 17.6,
+        "hour": 7
+      },
+      {
+        "actual": 133.0,
+        "predicted": 138.7,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.7,
+        "hour": 3
+      },
+      {
+        "actual": 73.0,
+        "predicted": 67.3,
+        "hour": 10
+      },
+      {
+        "actual": 131.0,
+        "predicted": 121.2,
+        "hour": 17
+      },
+      {
+        "actual": 5.0,
+        "predicted": 3.9,
+        "hour": 0
+      },
+      {
+        "actual": 29.0,
+        "predicted": 32.2,
+        "hour": 8
+      },
+      {
+        "actual": 101.0,
+        "predicted": 101.0,
+        "hour": 15
+      },
+      {
+        "actual": 95.0,
+        "predicted": 110.3,
+        "hour": 22
+      },
+      {
+        "actual": 0.0,
+        "predicted": 3.6,
+        "hour": 6
+      },
+      {
+        "actual": 66.0,
+        "predicted": 78.6,
+        "hour": 13
+      },
+      {
+        "actual": 105.0,
+        "predicted": 98.1,
+        "hour": 20
+      },
+      {
+        "actual": 1.0,
+        "predicted": 0.9,
+        "hour": 4
+      },
+      {
+        "actual": 33.0,
+        "predicted": 33.0,
+        "hour": 11
+      },
+      {
+        "actual": 53.0,
+        "predicted": 54.9,
+        "hour": 18
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.3,
+        "hour": 1
+      },
+      {
+        "actual": 73.0,
+        "predicted": 68.4,
+        "hour": 10
+      },
+      {
+        "actual": 129.0,
+        "predicted": 129.9,
+        "hour": 17
+      },
+      {
+        "actual": 5.0,
+        "predicted": 4.1,
+        "hour": 0
+      },
+      {
+        "actual": 32.0,
+        "predicted": 33.5,
+        "hour": 8
+      },
+      {
+        "actual": 111.0,
+        "predicted": 115.0,
+        "hour": 15
+      },
+      {
+        "actual": 113.0,
+        "predicted": 129.2,
+        "hour": 22
+      },
+      {
+        "actual": 0.0,
+        "predicted": 4.5,
+        "hour": 5
+      },
+      {
+        "actual": 102.0,
+        "predicted": 113.9,
+        "hour": 13
+      },
+      {
+        "actual": 128.0,
+        "predicted": 148.1,
+        "hour": 20
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.3,
+        "hour": 3
+      },
+      {
+        "actual": 84.0,
+        "predicted": 79.5,
+        "hour": 11
+      },
+      {
+        "actual": 137.0,
+        "predicted": 131.0,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 3.1,
+        "hour": 1
+      },
+      {
+        "actual": 33.0,
+        "predicted": 36.2,
+        "hour": 9
+      },
+      {
+        "actual": 97.0,
+        "predicted": 96.3,
+        "hour": 16
+      },
+      {
+        "actual": 63.0,
+        "predicted": 64.6,
+        "hour": 23
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.2,
+        "hour": 6
+      },
+      {
+        "actual": 49.0,
+        "predicted": 53.5,
+        "hour": 14
+      },
+      {
+        "actual": 21.0,
+        "predicted": 20.3,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.7,
+        "hour": 4
+      },
+      {
+        "actual": 47.0,
+        "predicted": 44.4,
+        "hour": 12
+      },
+      {
+        "actual": 43.0,
+        "predicted": 49.3,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.9,
+        "hour": 2
+      },
+      {
+        "actual": 66.0,
+        "predicted": 64.1,
+        "hour": 10
+      },
+      {
+        "actual": 108.0,
+        "predicted": 121.2,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.1,
+        "hour": 0
+      },
+      {
+        "actual": 19.0,
+        "predicted": 17.6,
+        "hour": 7
+      },
+      {
+        "actual": 121.0,
+        "predicted": 109.2,
+        "hour": 15
+      },
+      {
+        "actual": 105.0,
+        "predicted": 118.9,
+        "hour": 22
+      },
+      {
+        "actual": 5.0,
+        "predicted": 4.8,
+        "hour": 5
+      },
+      {
+        "actual": 91.0,
+        "predicted": 100.2,
+        "hour": 13
+      },
+      {
+        "actual": 129.0,
+        "predicted": 137.3,
+        "hour": 20
+      },
+      {
+        "actual": 1.0,
+        "predicted": 4.1,
+        "hour": 3
+      },
+      {
+        "actual": 84.0,
+        "predicted": 73.8,
+        "hour": 11
+      },
+      {
+        "actual": 143.0,
+        "predicted": 124.5,
+        "hour": 18
+      },
+      {
+        "actual": 3.0,
+        "predicted": 2.9,
+        "hour": 1
+      },
+      {
+        "actual": 21.0,
+        "predicted": 25.5,
+        "hour": 8
+      },
+      {
+        "actual": 88.0,
+        "predicted": 89.9,
+        "hour": 16
+      },
+      {
+        "actual": 53.0,
+        "predicted": 64.7,
+        "hour": 23
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.2,
+        "hour": 6
+      },
+      {
+        "actual": 51.0,
+        "predicted": 55.1,
+        "hour": 14
+      },
+      {
+        "actual": 19.0,
+        "predicted": 20.6,
+        "hour": 21
+      },
+      {
+        "actual": 4.0,
+        "predicted": 1.8,
+        "hour": 4
+      },
+      {
+        "actual": 35.0,
+        "predicted": 34.7,
+        "hour": 11
+      },
+      {
+        "actual": 55.0,
+        "predicted": 49.2,
+        "hour": 19
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.9,
+        "hour": 2
+      },
+      {
+        "actual": 49.0,
+        "predicted": 48.9,
+        "hour": 9
+      },
+      {
+        "actual": 120.0,
+        "predicted": 122.5,
+        "hour": 17
+      },
+      {
+        "actual": 8.0,
+        "predicted": 4.2,
+        "hour": 0
+      },
+      {
+        "actual": 14.0,
+        "predicted": 17.7,
+        "hour": 7
+      },
+      {
+        "actual": 116.0,
+        "predicted": 111.2,
+        "hour": 15
+      },
+      {
+        "actual": 112.0,
+        "predicted": 116.4,
+        "hour": 22
+      },
+      {
+        "actual": 8.0,
+        "predicted": 4.3,
+        "hour": 5
+      },
+      {
+        "actual": 93.0,
+        "predicted": 97.7,
+        "hour": 12
+      },
+      {
+        "actual": 143.0,
+        "predicted": 141.5,
+        "hour": 20
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.0,
+        "hour": 3
+      },
+      {
+        "actual": 55.0,
+        "predicted": 65.3,
+        "hour": 10
+      },
+      {
+        "actual": 136.0,
+        "predicted": 135.7,
+        "hour": 18
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.0,
+        "hour": 1
+      },
+      {
+        "actual": 23.0,
+        "predicted": 25.7,
+        "hour": 8
+      },
+      {
+        "actual": 93.0,
+        "predicted": 89.8,
+        "hour": 16
+      },
+      {
+        "actual": 58.0,
+        "predicted": 64.4,
+        "hour": 23
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.0,
+        "hour": 6
+      },
+      {
+        "actual": 41.0,
+        "predicted": 45.8,
+        "hour": 13
+      },
+      {
+        "actual": 22.0,
+        "predicted": 20.6,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.8,
+        "hour": 4
+      },
+      {
+        "actual": 28.0,
+        "predicted": 34.7,
+        "hour": 11
+      },
+      {
+        "actual": 51.0,
+        "predicted": 50.8,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.0,
+        "hour": 2
+      },
+      {
+        "actual": 44.0,
+        "predicted": 50.3,
+        "hour": 9
+      },
+      {
+        "actual": 129.0,
+        "predicted": 123.9,
+        "hour": 17
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.8,
+        "hour": 0
+      },
+      {
+        "actual": 20.0,
+        "predicted": 19.4,
+        "hour": 7
+      },
+      {
+        "actual": 131.0,
+        "predicted": 130.6,
+        "hour": 14
+      },
+      {
+        "actual": 125.0,
+        "predicted": 144.0,
+        "hour": 22
+      },
+      {
+        "actual": 5.0,
+        "predicted": 5.1,
+        "hour": 5
+      },
+      {
+        "actual": 108.0,
+        "predicted": 109.7,
+        "hour": 12
+      },
+      {
+        "actual": 177.0,
+        "predicted": 150.6,
+        "hour": 20
+      },
+      {
+        "actual": 3.0,
+        "predicted": 4.3,
+        "hour": 3
+      },
+      {
+        "actual": 82.0,
+        "predicted": 74.7,
+        "hour": 10
+      },
+      {
+        "actual": 157.0,
+        "predicted": 127.5,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 3.0,
+        "hour": 1
+      },
+      {
+        "actual": 28.0,
+        "predicted": 28.2,
+        "hour": 8
+      },
+      {
+        "actual": 89.0,
+        "predicted": 95.3,
+        "hour": 15
+      },
+      {
+        "actual": 61.0,
+        "predicted": 73.5,
+        "hour": 23
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.9,
+        "hour": 6
+      },
+      {
+        "actual": 68.0,
+        "predicted": 52.7,
+        "hour": 13
+      },
+      {
+        "actual": 24.0,
+        "predicted": 24.9,
+        "hour": 21
+      },
+      {
+        "actual": 2.0,
+        "predicted": 2.2,
+        "hour": 4
+      },
+      {
+        "actual": 39.0,
+        "predicted": 39.0,
+        "hour": 11
+      },
+      {
+        "actual": 61.0,
+        "predicted": 66.6,
+        "hour": 18
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.5,
+        "hour": 2
+      },
+      {
+        "actual": 51.0,
+        "predicted": 54.9,
+        "hour": 9
+      },
+      {
+        "actual": 142.0,
+        "predicted": 124.5,
+        "hour": 16
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.3,
+        "hour": 0
+      },
+      {
+        "actual": 21.0,
+        "predicted": 19.2,
+        "hour": 7
+      },
+      {
+        "actual": 149.0,
+        "predicted": 116.8,
+        "hour": 14
+      },
+      {
+        "actual": 134.0,
+        "predicted": 130.2,
+        "hour": 22
+      },
+      {
+        "actual": 6.0,
+        "predicted": 5.1,
+        "hour": 5
+      },
+      {
+        "actual": 103.0,
+        "predicted": 104.3,
+        "hour": 12
+      },
+      {
+        "actual": 151.0,
+        "predicted": 145.5,
+        "hour": 19
+      },
+      {
+        "actual": 6.0,
+        "predicted": 4.7,
+        "hour": 3
+      },
+      {
+        "actual": 74.0,
+        "predicted": 69.9,
+        "hour": 10
+      },
+      {
+        "actual": 131.0,
+        "predicted": 128.5,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 2.1,
+        "hour": 1
+      },
+      {
+        "actual": 25.0,
+        "predicted": 25.7,
+        "hour": 8
+      },
+      {
+        "actual": 106.0,
+        "predicted": 99.7,
+        "hour": 15
+      },
+      {
+        "actual": 77.0,
+        "predicted": 70.6,
+        "hour": 23
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "Hour",
+        "importance": 32.9619,
+        "share_pct": 59.9
+      },
+      {
+        "feature": "Day Of Week",
+        "importance": 10.9959,
+        "share_pct": 20.0
+      },
+      {
+        "feature": "Hour Sin",
+        "importance": 4.0438,
+        "share_pct": 7.4
+      },
+      {
+        "feature": "Dow Sin",
+        "importance": 2.376,
+        "share_pct": 4.3
+      },
+      {
+        "feature": "Hour Cos",
+        "importance": 2.3706,
+        "share_pct": 4.3
+      },
+      {
+        "feature": "Month",
+        "importance": 0.9011,
+        "share_pct": 1.6
+      },
+      {
+        "feature": "Semester Phase",
+        "importance": 0.8284,
+        "share_pct": 1.5
+      },
+      {
+        "feature": "Temperature",
+        "importance": 0.5273,
+        "share_pct": 1.0
+      }
+    ],
+    "eda": {
+      "by_hour": [
+        {
+          "hour": 0,
+          "weekday": 3.4,
+          "weekend": 1.8
+        },
+        {
+          "hour": 1,
+          "weekday": 2.4,
+          "weekend": 1.3
+        },
+        {
+          "hour": 2,
+          "weekday": 2.6,
+          "weekend": 1.1
+        },
+        {
+          "hour": 3,
+          "weekday": 2.5,
+          "weekend": 1.1
+        },
+        {
+          "hour": 4,
+          "weekday": 2.5,
+          "weekend": 1.0
+        },
+        {
+          "hour": 5,
+          "weekday": 3.7,
+          "weekend": 1.0
+        },
+        {
+          "hour": 6,
+          "weekday": 3.9,
+          "weekend": 1.2
+        },
+        {
+          "hour": 7,
+          "weekday": 14.2,
+          "weekend": 1.2
+        },
+        {
+          "hour": 8,
+          "weekday": 24.5,
+          "weekend": 9.4
+        },
+        {
+          "hour": 9,
+          "weekday": 38.0,
+          "weekend": 14.6
+        },
+        {
+          "hour": 10,
+          "weekday": 52.7,
+          "weekend": 20.3
+        },
+        {
+          "hour": 11,
+          "weekday": 66.1,
+          "weekend": 27.6
+        },
+        {
+          "hour": 12,
+          "weekday": 75.0,
+          "weekend": 34.7
+        },
+        {
+          "hour": 13,
+          "weekday": 81.3,
+          "weekend": 39.3
+        },
+        {
+          "hour": 14,
+          "weekday": 85.5,
+          "weekend": 44.3
+        },
+        {
+          "hour": 15,
+          "weekday": 88.0,
+          "weekend": 49.5
+        },
+        {
+          "hour": 16,
+          "weekday": 92.0,
+          "weekend": 51.2
+        },
+        {
+          "hour": 17,
+          "weekday": 97.8,
+          "weekend": 50.2
+        },
+        {
+          "hour": 18,
+          "weekday": 103.8,
+          "weekend": 45.8
+        },
+        {
+          "hour": 19,
+          "weekday": 107.9,
+          "weekend": 38.6
+        },
+        {
+          "hour": 20,
+          "weekday": 108.8,
+          "weekend": 27.3
+        },
+        {
+          "hour": 21,
+          "weekday": 104.0,
+          "weekend": 18.0
+        },
+        {
+          "hour": 22,
+          "weekday": 90.9,
+          "weekend": 10.1
+        },
+        {
+          "hour": 23,
+          "weekday": 64.5,
+          "weekend": 5.9
+        }
+      ],
+      "by_weekday": [
+        {
+          "day": "Mon",
+          "mean": 59.5
+        },
+        {
+          "day": "Tue",
+          "mean": 62.1
+        },
+        {
+          "day": "Wed",
+          "mean": 63.6
+        },
+        {
+          "day": "Thu",
+          "mean": 59.8
+        },
+        {
+          "day": "Fri",
+          "mean": 48.4
+        },
+        {
+          "day": "Sat",
+          "mean": 21.0
+        },
+        {
+          "day": "Sun",
+          "mean": 23.1
+        }
+      ],
+      "by_month": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "mean": 34.8
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "mean": 63.6
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "mean": 65.6
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "mean": 71.3
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "mean": 40.7
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "mean": 12.7
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "mean": 12.3
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "mean": 26.9
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "mean": 55.7
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "mean": 55.8
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "mean": 69.1
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "mean": 51.1
+        }
+      ],
+      "by_temp_band": [
+        {
+          "band": "<45\u00b0F",
+          "mean": 7.6
+        },
+        {
+          "band": "45\u201358\u00b0F",
+          "mean": 42.0
+        },
+        {
+          "band": "58\u201370\u00b0F",
+          "mean": 54.1
+        },
+        {
+          "band": "70\u201382\u00b0F",
+          "mean": 70.6
+        },
+        {
+          "band": "82+\u00b0F",
+          "mean": 82.3
+        }
+      ],
+      "semester_effect": {
+        "active": 62.6,
+        "break": 18.0
+      },
+      "holiday_effect": {
+        "regular": 48.5,
+        "holiday": 8.2
+      }
+    }
+  },
+  "canteen": {
+    "key": "canteen",
+    "label": "Canteen",
+    "is_simulated": true,
+    "description": "Simulated central campus canteen (~180 typical peak diners)",
+    "rows": 11637,
+    "train_rows": 8145,
+    "val_rows": 1745,
+    "test_rows": 1747,
+    "best_model": "Gradient Boosting",
+    "model_path": "canteen_best_pipeline.joblib",
+    "crowd_levels": {
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "method": "training target terciles",
+      "low_max": 5.0,
+      "medium_max": 47.0,
+      "typical_peak": 119.8
+    },
+    "interval_80": {
+      "lower_residual": -8.19,
+      "upper_residual": 7.99
+    },
+    "baseline_val_mae": 11.339,
+    "test_metrics": {
+      "MAE": 4.748,
+      "RMSE": 7.694,
+      "R2": 0.963,
+      "SMAPE": 51.86
+    },
+    "model_comparison": [
+      {
+        "model": "Day/Hour Baseline",
+        "val_mae": 11.339,
+        "val_rmse": 17.368,
+        "val_r2": 0.849,
+        "val_smape": 58.1
+      },
+      {
+        "model": "Linear Regression",
+        "val_mae": 16.346,
+        "val_rmse": 21.356,
+        "val_r2": 0.772,
+        "val_smape": 76.69
+      },
+      {
+        "model": "Random Forest",
+        "val_mae": 4.795,
+        "val_rmse": 7.759,
+        "val_r2": 0.97,
+        "val_smape": 45.75
+      },
+      {
+        "model": "Gradient Boosting",
+        "val_mae": 4.69,
+        "val_rmse": 7.511,
+        "val_r2": 0.972,
+        "val_smape": 43.93
+      }
+    ],
+    "error_by_hour": [
+      {
+        "hour": 0,
+        "mae": 0.9,
+        "mean_actual": 1.15,
+        "mean_prediction": 1.21,
+        "rows": 75
+      },
+      {
+        "hour": 1,
+        "mae": 0.96,
+        "mean_actual": 1.07,
+        "mean_prediction": 1.15,
+        "rows": 74
+      },
+      {
+        "hour": 2,
+        "mae": 0.89,
+        "mean_actual": 1.03,
+        "mean_prediction": 1.07,
+        "rows": 74
+      },
+      {
+        "hour": 3,
+        "mae": 1.04,
+        "mean_actual": 1.0,
+        "mean_prediction": 1.35,
+        "rows": 74
+      },
+      {
+        "hour": 4,
+        "mae": 0.99,
+        "mean_actual": 1.09,
+        "mean_prediction": 1.4,
+        "rows": 67
+      },
+      {
+        "hour": 5,
+        "mae": 1.08,
+        "mean_actual": 1.29,
+        "mean_prediction": 1.39,
+        "rows": 69
+      },
+      {
+        "hour": 6,
+        "mae": 1.13,
+        "mean_actual": 1.32,
+        "mean_prediction": 1.52,
+        "rows": 71
+      },
+      {
+        "hour": 7,
+        "mae": 2.06,
+        "mean_actual": 19.96,
+        "mean_prediction": 19.33,
+        "rows": 70
+      },
+      {
+        "hour": 8,
+        "mae": 4.11,
+        "mean_actual": 51.23,
+        "mean_prediction": 52.62,
+        "rows": 70
+      },
+      {
+        "hour": 9,
+        "mae": 5.39,
+        "mean_actual": 57.73,
+        "mean_prediction": 57.46,
+        "rows": 73
+      },
+      {
+        "hour": 10,
+        "mae": 4.03,
+        "mean_actual": 39.26,
+        "mean_prediction": 39.11,
+        "rows": 72
+      },
+      {
+        "hour": 11,
+        "mae": 5.74,
+        "mean_actual": 58.14,
+        "mean_prediction": 58.18,
+        "rows": 72
+      },
+      {
+        "hour": 12,
+        "mae": 10.77,
+        "mean_actual": 110.4,
+        "mean_prediction": 112.14,
+        "rows": 72
+      },
+      {
+        "hour": 13,
+        "mae": 13.52,
+        "mean_actual": 138.93,
+        "mean_prediction": 137.81,
+        "rows": 72
+      },
+      {
+        "hour": 14,
+        "mae": 10.09,
+        "mean_actual": 95.58,
+        "mean_prediction": 96.02,
+        "rows": 72
+      },
+      {
+        "hour": 15,
+        "mae": 4.91,
+        "mean_actual": 51.49,
+        "mean_prediction": 53.1,
+        "rows": 72
+      },
+      {
+        "hour": 16,
+        "mae": 4.4,
+        "mean_actual": 50.31,
+        "mean_prediction": 51.13,
+        "rows": 74
+      },
+      {
+        "hour": 17,
+        "mae": 5.35,
+        "mean_actual": 58.42,
+        "mean_prediction": 57.64,
+        "rows": 74
+      },
+      {
+        "hour": 18,
+        "mae": 8.06,
+        "mean_actual": 68.89,
+        "mean_prediction": 72.46,
+        "rows": 74
+      },
+      {
+        "hour": 19,
+        "mae": 10.03,
+        "mean_actual": 103.89,
+        "mean_prediction": 101.02,
+        "rows": 74
+      },
+      {
+        "hour": 20,
+        "mae": 9.07,
+        "mean_actual": 94.61,
+        "mean_prediction": 94.41,
+        "rows": 75
+      },
+      {
+        "hour": 21,
+        "mae": 5.23,
+        "mean_actual": 51.55,
+        "mean_prediction": 50.78,
+        "rows": 75
+      },
+      {
+        "hour": 22,
+        "mae": 1.4,
+        "mean_actual": 4.2,
+        "mean_prediction": 4.16,
+        "rows": 75
+      },
+      {
+        "hour": 23,
+        "mae": 1.14,
+        "mean_actual": 1.17,
+        "mean_prediction": 1.56,
+        "rows": 75
+      }
+    ],
+    "actual_vs_predicted": [
+      {
+        "actual": 59.0,
+        "predicted": 54.7,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 2.1,
+        "hour": 3
+      },
+      {
+        "actual": 42.0,
+        "predicted": 42.0,
+        "hour": 10
+      },
+      {
+        "actual": 84.0,
+        "predicted": 77.5,
+        "hour": 17
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.2,
+        "hour": 1
+      },
+      {
+        "actual": 87.0,
+        "predicted": 79.2,
+        "hour": 9
+      },
+      {
+        "actual": 62.0,
+        "predicted": 72.6,
+        "hour": 16
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.4,
+        "hour": 0
+      },
+      {
+        "actual": 76.0,
+        "predicted": 76.8,
+        "hour": 8
+      },
+      {
+        "actual": 73.0,
+        "predicted": 68.0,
+        "hour": 15
+      },
+      {
+        "actual": 6.0,
+        "predicted": 6.0,
+        "hour": 22
+      },
+      {
+        "actual": 30.0,
+        "predicted": 28.1,
+        "hour": 7
+      },
+      {
+        "actual": 125.0,
+        "predicted": 121.1,
+        "hour": 14
+      },
+      {
+        "actual": 75.0,
+        "predicted": 67.2,
+        "hour": 21
+      },
+      {
+        "actual": 2.0,
+        "predicted": 2.4,
+        "hour": 6
+      },
+      {
+        "actual": 155.0,
+        "predicted": 155.9,
+        "hour": 13
+      },
+      {
+        "actual": 104.0,
+        "predicted": 113.4,
+        "hour": 20
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.8,
+        "hour": 5
+      },
+      {
+        "actual": 64.0,
+        "predicted": 70.0,
+        "hour": 12
+      },
+      {
+        "actual": 71.0,
+        "predicted": 63.6,
+        "hour": 19
+      },
+      {
+        "actual": 1.0,
+        "predicted": 0.9,
+        "hour": 2
+      },
+      {
+        "actual": 41.0,
+        "predicted": 39.2,
+        "hour": 10
+      },
+      {
+        "actual": 26.0,
+        "predicted": 25.3,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.7,
+        "hour": 0
+      },
+      {
+        "actual": 89.0,
+        "predicted": 74.7,
+        "hour": 9
+      },
+      {
+        "actual": 63.0,
+        "predicted": 68.0,
+        "hour": 16
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.9,
+        "hour": 23
+      },
+      {
+        "actual": 29.0,
+        "predicted": 28.3,
+        "hour": 7
+      },
+      {
+        "actual": 120.0,
+        "predicted": 121.8,
+        "hour": 14
+      },
+      {
+        "actual": 61.0,
+        "predicted": 67.0,
+        "hour": 21
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.3,
+        "hour": 4
+      },
+      {
+        "actual": 140.0,
+        "predicted": 147.4,
+        "hour": 12
+      },
+      {
+        "actual": 113.0,
+        "predicted": 121.1,
+        "hour": 19
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.0,
+        "hour": 2
+      },
+      {
+        "actual": 40.0,
+        "predicted": 40.3,
+        "hour": 10
+      },
+      {
+        "actual": 73.0,
+        "predicted": 70.0,
+        "hour": 17
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.4,
+        "hour": 0
+      },
+      {
+        "actual": 22.0,
+        "predicted": 24.0,
+        "hour": 7
+      },
+      {
+        "actual": 50.0,
+        "predicted": 53.8,
+        "hour": 15
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.8,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 5
+      },
+      {
+        "actual": 75.0,
+        "predicted": 69.8,
+        "hour": 13
+      },
+      {
+        "actual": 53.0,
+        "predicted": 49.0,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.0,
+        "hour": 3
+      },
+      {
+        "actual": 47.0,
+        "predicted": 61.0,
+        "hour": 12
+      },
+      {
+        "actual": 48.0,
+        "predicted": 55.4,
+        "hour": 19
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.0,
+        "hour": 2
+      },
+      {
+        "actual": 174.0,
+        "predicted": 152.4,
+        "hour": 13
+      },
+      {
+        "actual": 67.0,
+        "predicted": 57.2,
+        "hour": 21
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.4,
+        "hour": 4
+      },
+      {
+        "actual": 58.0,
+        "predicted": 63.7,
+        "hour": 11
+      },
+      {
+        "actual": 130.0,
+        "predicted": 123.1,
+        "hour": 19
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 2
+      },
+      {
+        "actual": 68.0,
+        "predicted": 69.9,
+        "hour": 9
+      },
+      {
+        "actual": 76.0,
+        "predicted": 72.4,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.1,
+        "hour": 0
+      },
+      {
+        "actual": 20.0,
+        "predicted": 25.1,
+        "hour": 7
+      },
+      {
+        "actual": 122.0,
+        "predicted": 104.0,
+        "hour": 14
+      },
+      {
+        "actual": 6.0,
+        "predicted": 4.7,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.3,
+        "hour": 5
+      },
+      {
+        "actual": 110.0,
+        "predicted": 112.7,
+        "hour": 12
+      },
+      {
+        "actual": 91.0,
+        "predicted": 99.3,
+        "hour": 20
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.1,
+        "hour": 3
+      },
+      {
+        "actual": 36.0,
+        "predicted": 37.1,
+        "hour": 10
+      },
+      {
+        "actual": 41.0,
+        "predicted": 44.4,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 0.6,
+        "hour": 1
+      },
+      {
+        "actual": 12.0,
+        "predicted": 11.7,
+        "hour": 8
+      },
+      {
+        "actual": 45.0,
+        "predicted": 38.8,
+        "hour": 15
+      },
+      {
+        "actual": 1.0,
+        "predicted": 0.7,
+        "hour": 23
+      },
+      {
+        "actual": 4.0,
+        "predicted": 3.1,
+        "hour": 6
+      },
+      {
+        "actual": 160.0,
+        "predicted": 172.0,
+        "hour": 13
+      },
+      {
+        "actual": 58.0,
+        "predicted": 59.6,
+        "hour": 21
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.2,
+        "hour": 4
+      },
+      {
+        "actual": 70.0,
+        "predicted": 61.7,
+        "hour": 11
+      },
+      {
+        "actual": 78.0,
+        "predicted": 77.9,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 2
+      },
+      {
+        "actual": 56.0,
+        "predicted": 69.2,
+        "hour": 9
+      },
+      {
+        "actual": 65.0,
+        "predicted": 64.4,
+        "hour": 16
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 0
+      },
+      {
+        "actual": 28.0,
+        "predicted": 25.2,
+        "hour": 7
+      },
+      {
+        "actual": 103.0,
+        "predicted": 107.7,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.3,
+        "hour": 4
+      },
+      {
+        "actual": 55.0,
+        "predicted": 56.9,
+        "hour": 11
+      },
+      {
+        "actual": 86.0,
+        "predicted": 72.3,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 0.9,
+        "hour": 1
+      },
+      {
+        "actual": 29.0,
+        "predicted": 26.5,
+        "hour": 9
+      },
+      {
+        "actual": 20.0,
+        "predicted": 20.3,
+        "hour": 16
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.6,
+        "hour": 23
+      },
+      {
+        "actual": 79.0,
+        "predicted": 80.8,
+        "hour": 13
+      },
+      {
+        "actual": 60.0,
+        "predicted": 50.6,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 3
+      },
+      {
+        "actual": 66.0,
+        "predicted": 63.3,
+        "hour": 15
+      },
+      {
+        "actual": 5.0,
+        "predicted": 3.4,
+        "hour": 22
+      },
+      {
+        "actual": 0.0,
+        "predicted": 2.5,
+        "hour": 5
+      },
+      {
+        "actual": 135.0,
+        "predicted": 132.6,
+        "hour": 12
+      },
+      {
+        "actual": 96.0,
+        "predicted": 111.1,
+        "hour": 20
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.4,
+        "hour": 3
+      },
+      {
+        "actual": 47.0,
+        "predicted": 39.1,
+        "hour": 10
+      },
+      {
+        "actual": 63.0,
+        "predicted": 81.1,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 1
+      },
+      {
+        "actual": 67.0,
+        "predicted": 65.6,
+        "hour": 8
+      },
+      {
+        "actual": 56.0,
+        "predicted": 60.8,
+        "hour": 16
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.5,
+        "hour": 23
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.4,
+        "hour": 6
+      },
+      {
+        "actual": 143.0,
+        "predicted": 139.8,
+        "hour": 13
+      },
+      {
+        "actual": 55.0,
+        "predicted": 54.5,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.2,
+        "hour": 4
+      },
+      {
+        "actual": 41.0,
+        "predicted": 46.7,
+        "hour": 11
+      },
+      {
+        "actual": 65.0,
+        "predicted": 58.2,
+        "hour": 19
+      },
+      {
+        "actual": 1.0,
+        "predicted": 0.8,
+        "hour": 2
+      },
+      {
+        "actual": 34.0,
+        "predicted": 36.9,
+        "hour": 10
+      },
+      {
+        "actual": 27.0,
+        "predicted": 21.9,
+        "hour": 17
+      },
+      {
+        "actual": 4.0,
+        "predicted": 1.2,
+        "hour": 1
+      },
+      {
+        "actual": 57.0,
+        "predicted": 64.0,
+        "hour": 9
+      },
+      {
+        "actual": 51.0,
+        "predicted": 58.3,
+        "hour": 16
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.2,
+        "hour": 0
+      },
+      {
+        "actual": 21.0,
+        "predicted": 25.2,
+        "hour": 7
+      },
+      {
+        "actual": 137.0,
+        "predicted": 117.6,
+        "hour": 19
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.3,
+        "hour": 3
+      },
+      {
+        "actual": 38.0,
+        "predicted": 38.8,
+        "hour": 10
+      },
+      {
+        "actual": 81.0,
+        "predicted": 69.0,
+        "hour": 17
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 0
+      },
+      {
+        "actual": 61.0,
+        "predicted": 66.8,
+        "hour": 8
+      },
+      {
+        "actual": 57.0,
+        "predicted": 57.5,
+        "hour": 15
+      },
+      {
+        "actual": 4.0,
+        "predicted": 4.7,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.5,
+        "hour": 6
+      },
+      {
+        "actual": 165.0,
+        "predicted": 155.8,
+        "hour": 13
+      },
+      {
+        "actual": 106.0,
+        "predicted": 103.4,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.9,
+        "hour": 4
+      },
+      {
+        "actual": 43.0,
+        "predicted": 51.3,
+        "hour": 11
+      },
+      {
+        "actual": 53.0,
+        "predicted": 48.4,
+        "hour": 18
+      },
+      {
+        "actual": 1.0,
+        "predicted": 0.8,
+        "hour": 1
+      },
+      {
+        "actual": 43.0,
+        "predicted": 36.7,
+        "hour": 10
+      },
+      {
+        "actual": 62.0,
+        "predicted": 66.4,
+        "hour": 17
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.2,
+        "hour": 0
+      },
+      {
+        "actual": 60.0,
+        "predicted": 67.7,
+        "hour": 8
+      },
+      {
+        "actual": 56.0,
+        "predicted": 57.4,
+        "hour": 15
+      },
+      {
+        "actual": 2.0,
+        "predicted": 4.9,
+        "hour": 22
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.3,
+        "hour": 5
+      },
+      {
+        "actual": 160.0,
+        "predicted": 156.1,
+        "hour": 13
+      },
+      {
+        "actual": 112.0,
+        "predicted": 111.3,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 3
+      },
+      {
+        "actual": 64.0,
+        "predicted": 61.2,
+        "hour": 11
+      },
+      {
+        "actual": 83.0,
+        "predicted": 82.2,
+        "hour": 18
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.3,
+        "hour": 1
+      },
+      {
+        "actual": 66.0,
+        "predicted": 63.7,
+        "hour": 9
+      },
+      {
+        "actual": 57.0,
+        "predicted": 54.9,
+        "hour": 16
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.6,
+        "hour": 23
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.4,
+        "hour": 6
+      },
+      {
+        "actual": 85.0,
+        "predicted": 68.9,
+        "hour": 14
+      },
+      {
+        "actual": 33.0,
+        "predicted": 28.1,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 4
+      },
+      {
+        "actual": 49.0,
+        "predicted": 61.0,
+        "hour": 12
+      },
+      {
+        "actual": 64.0,
+        "predicted": 58.4,
+        "hour": 19
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 2
+      },
+      {
+        "actual": 32.0,
+        "predicted": 37.8,
+        "hour": 10
+      },
+      {
+        "actual": 79.0,
+        "predicted": 68.5,
+        "hour": 17
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.2,
+        "hour": 0
+      },
+      {
+        "actual": 23.0,
+        "predicted": 25.4,
+        "hour": 7
+      },
+      {
+        "actual": 55.0,
+        "predicted": 60.4,
+        "hour": 15
+      },
+      {
+        "actual": 6.0,
+        "predicted": 5.3,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.4,
+        "hour": 5
+      },
+      {
+        "actual": 190.0,
+        "predicted": 163.8,
+        "hour": 13
+      },
+      {
+        "actual": 112.0,
+        "predicted": 109.8,
+        "hour": 20
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 3
+      },
+      {
+        "actual": 69.0,
+        "predicted": 61.8,
+        "hour": 11
+      },
+      {
+        "actual": 76.0,
+        "predicted": 88.5,
+        "hour": 18
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.2,
+        "hour": 1
+      },
+      {
+        "actual": 60.0,
+        "predicted": 61.0,
+        "hour": 8
+      },
+      {
+        "actual": 52.0,
+        "predicted": 56.6,
+        "hour": 16
+      },
+      {
+        "actual": 4.0,
+        "predicted": 1.4,
+        "hour": 23
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.3,
+        "hour": 6
+      },
+      {
+        "actual": 67.0,
+        "predicted": 65.5,
+        "hour": 14
+      },
+      {
+        "actual": 29.0,
+        "predicted": 27.0,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.0,
+        "hour": 4
+      },
+      {
+        "actual": 47.0,
+        "predicted": 46.9,
+        "hour": 11
+      },
+      {
+        "actual": 57.0,
+        "predicted": 59.0,
+        "hour": 19
+      },
+      {
+        "actual": 3.0,
+        "predicted": 1.2,
+        "hour": 2
+      },
+      {
+        "actual": 79.0,
+        "predicted": 66.0,
+        "hour": 9
+      },
+      {
+        "actual": 58.0,
+        "predicted": 67.9,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 2.0,
+        "hour": 0
+      },
+      {
+        "actual": 29.0,
+        "predicted": 26.2,
+        "hour": 7
+      },
+      {
+        "actual": 52.0,
+        "predicted": 59.9,
+        "hour": 15
+      },
+      {
+        "actual": 4.0,
+        "predicted": 5.8,
+        "hour": 22
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.3,
+        "hour": 5
+      },
+      {
+        "actual": 116.0,
+        "predicted": 131.7,
+        "hour": 12
+      },
+      {
+        "actual": 109.0,
+        "predicted": 109.2,
+        "hour": 20
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 3
+      },
+      {
+        "actual": 34.0,
+        "predicted": 39.9,
+        "hour": 10
+      },
+      {
+        "actual": 69.0,
+        "predicted": 80.3,
+        "hour": 18
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.2,
+        "hour": 1
+      },
+      {
+        "actual": 58.0,
+        "predicted": 62.4,
+        "hour": 8
+      },
+      {
+        "actual": 60.0,
+        "predicted": 56.8,
+        "hour": 16
+      },
+      {
+        "actual": 4.0,
+        "predicted": 1.4,
+        "hour": 23
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.3,
+        "hour": 6
+      },
+      {
+        "actual": 79.0,
+        "predicted": 72.4,
+        "hour": 13
+      },
+      {
+        "actual": 32.0,
+        "predicted": 27.4,
+        "hour": 21
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.1,
+        "hour": 4
+      },
+      {
+        "actual": 35.0,
+        "predicted": 46.9,
+        "hour": 11
+      },
+      {
+        "actual": 59.0,
+        "predicted": 58.3,
+        "hour": 19
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.3,
+        "hour": 2
+      },
+      {
+        "actual": 68.0,
+        "predicted": 63.7,
+        "hour": 9
+      },
+      {
+        "actual": 78.0,
+        "predicted": 67.9,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.2,
+        "hour": 0
+      },
+      {
+        "actual": 29.0,
+        "predicted": 26.0,
+        "hour": 7
+      },
+      {
+        "actual": 77.0,
+        "predicted": 101.6,
+        "hour": 14
+      },
+      {
+        "actual": 6.0,
+        "predicted": 5.0,
+        "hour": 22
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.3,
+        "hour": 5
+      },
+      {
+        "actual": 108.0,
+        "predicted": 127.5,
+        "hour": 12
+      },
+      {
+        "actual": 121.0,
+        "predicted": 109.0,
+        "hour": 20
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.0,
+        "hour": 3
+      },
+      {
+        "actual": 36.0,
+        "predicted": 37.5,
+        "hour": 10
+      },
+      {
+        "actual": 80.0,
+        "predicted": 70.4,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.3,
+        "hour": 1
+      },
+      {
+        "actual": 51.0,
+        "predicted": 60.6,
+        "hour": 8
+      },
+      {
+        "actual": 55.0,
+        "predicted": 53.5,
+        "hour": 15
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.0,
+        "hour": 23
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 6
+      },
+      {
+        "actual": 77.0,
+        "predicted": 75.0,
+        "hour": 13
+      },
+      {
+        "actual": 21.0,
+        "predicted": 27.5,
+        "hour": 21
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.1,
+        "hour": 4
+      },
+      {
+        "actual": 42.0,
+        "predicted": 47.1,
+        "hour": 11
+      },
+      {
+        "actual": 42.0,
+        "predicted": 44.7,
+        "hour": 18
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.0,
+        "hour": 2
+      },
+      {
+        "actual": 56.0,
+        "predicted": 65.9,
+        "hour": 9
+      },
+      {
+        "actual": 58.0,
+        "predicted": 58.8,
+        "hour": 16
+      },
+      {
+        "actual": 2.0,
+        "predicted": 1.4,
+        "hour": 0
+      },
+      {
+        "actual": 24.0,
+        "predicted": 26.2,
+        "hour": 7
+      },
+      {
+        "actual": 101.0,
+        "predicted": 108.7,
+        "hour": 14
+      },
+      {
+        "actual": 6.0,
+        "predicted": 4.8,
+        "hour": 22
+      },
+      {
+        "actual": 1.0,
+        "predicted": 1.3,
+        "hour": 5
+      },
+      {
+        "actual": 148.0,
+        "predicted": 130.5,
+        "hour": 12
+      },
+      {
+        "actual": 122.0,
+        "predicted": 121.5,
+        "hour": 19
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.2,
+        "hour": 3
+      },
+      {
+        "actual": 44.0,
+        "predicted": 39.2,
+        "hour": 10
+      },
+      {
+        "actual": 73.0,
+        "predicted": 70.6,
+        "hour": 17
+      },
+      {
+        "actual": 2.0,
+        "predicted": 2.9,
+        "hour": 1
+      },
+      {
+        "actual": 66.0,
+        "predicted": 63.1,
+        "hour": 8
+      },
+      {
+        "actual": 52.0,
+        "predicted": 53.2,
+        "hour": 15
+      },
+      {
+        "actual": 0.0,
+        "predicted": 1.0,
+        "hour": 23
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "Hour",
+        "importance": 25.2758,
+        "share_pct": 53.5
+      },
+      {
+        "feature": "Hour Cos",
+        "importance": 9.5408,
+        "share_pct": 20.2
+      },
+      {
+        "feature": "Hour Sin",
+        "importance": 4.7987,
+        "share_pct": 10.2
+      },
+      {
+        "feature": "Day Of Week",
+        "importance": 4.4815,
+        "share_pct": 9.5
+      },
+      {
+        "feature": "Dow Sin",
+        "importance": 2.4455,
+        "share_pct": 5.2
+      },
+      {
+        "feature": "Is Start Of Semester",
+        "importance": 0.2648,
+        "share_pct": 0.6
+      },
+      {
+        "feature": "Is Rush Hour",
+        "importance": 0.2609,
+        "share_pct": 0.6
+      },
+      {
+        "feature": "Temperature",
+        "importance": 0.1764,
+        "share_pct": 0.4
+      }
+    ],
+    "eda": {
+      "by_hour": [
+        {
+          "hour": 0,
+          "weekday": 1.2,
+          "weekend": 1.0
+        },
+        {
+          "hour": 1,
+          "weekday": 1.1,
+          "weekend": 1.0
+        },
+        {
+          "hour": 2,
+          "weekday": 1.0,
+          "weekend": 1.0
+        },
+        {
+          "hour": 3,
+          "weekday": 0.9,
+          "weekend": 0.8
+        },
+        {
+          "hour": 4,
+          "weekday": 0.9,
+          "weekend": 0.8
+        },
+        {
+          "hour": 5,
+          "weekday": 1.1,
+          "weekend": 0.9
+        },
+        {
+          "hour": 6,
+          "weekday": 1.1,
+          "weekend": 0.8
+        },
+        {
+          "hour": 7,
+          "weekday": 21.0,
+          "weekend": 0.9
+        },
+        {
+          "hour": 8,
+          "weekday": 52.6,
+          "weekend": 8.9
+        },
+        {
+          "hour": 9,
+          "weekday": 54.3,
+          "weekend": 20.5
+        },
+        {
+          "hour": 10,
+          "weekday": 31.2,
+          "weekend": 29.8
+        },
+        {
+          "hour": 11,
+          "weekday": 49.4,
+          "weekend": 36.6
+        },
+        {
+          "hour": 12,
+          "weekday": 103.3,
+          "weekend": 48.5
+        },
+        {
+          "hour": 13,
+          "weekday": 126.2,
+          "weekend": 59.4
+        },
+        {
+          "hour": 14,
+          "weekday": 84.0,
+          "weekend": 52.8
+        },
+        {
+          "hour": 15,
+          "weekday": 45.1,
+          "weekend": 30.5
+        },
+        {
+          "hour": 16,
+          "weekday": 49.2,
+          "weekend": 15.5
+        },
+        {
+          "hour": 17,
+          "weekday": 55.2,
+          "weekend": 18.4
+        },
+        {
+          "hour": 18,
+          "weekday": 64.3,
+          "weekend": 35.3
+        },
+        {
+          "hour": 19,
+          "weekday": 92.7,
+          "weekend": 46.8
+        },
+        {
+          "hour": 20,
+          "weekday": 89.0,
+          "weekend": 39.2
+        },
+        {
+          "hour": 21,
+          "weekday": 47.9,
+          "weekend": 21.7
+        },
+        {
+          "hour": 22,
+          "weekday": 3.8,
+          "weekend": 1.9
+        },
+        {
+          "hour": 23,
+          "weekday": 1.2,
+          "weekend": 0.9
+        }
+      ],
+      "by_weekday": [
+        {
+          "day": "Mon",
+          "mean": 42.5
+        },
+        {
+          "day": "Tue",
+          "mean": 44.6
+        },
+        {
+          "day": "Wed",
+          "mean": 45.4
+        },
+        {
+          "day": "Thu",
+          "mean": 44.8
+        },
+        {
+          "day": "Fri",
+          "mean": 41.5
+        },
+        {
+          "day": "Sat",
+          "mean": 21.2
+        },
+        {
+          "day": "Sun",
+          "mean": 20.9
+        }
+      ],
+      "by_month": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "mean": 33.4
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "mean": 47.9
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "mean": 50.2
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "mean": 48.6
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "mean": 28.4
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "mean": 13.0
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "mean": 12.7
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "mean": 28.0
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "mean": 48.9
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "mean": 45.7
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "mean": 44.6
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "mean": 32.3
+        }
+      ],
+      "by_temp_band": [
+        {
+          "band": "<45\u00b0F",
+          "mean": 5.1
+        },
+        {
+          "band": "45\u201358\u00b0F",
+          "mean": 28.7
+        },
+        {
+          "band": "58\u201370\u00b0F",
+          "mean": 44.1
+        },
+        {
+          "band": "70\u201382\u00b0F",
+          "mean": 70.1
+        },
+        {
+          "band": "82+\u00b0F",
+          "mean": 88.4
+        }
+      ],
+      "semester_effect": {
+        "active": 47.3,
+        "break": 16.1
+      },
+      "holiday_effect": {
+        "regular": 37.5,
+        "holiday": 7.7
+      }
+    }
+  }
+}
