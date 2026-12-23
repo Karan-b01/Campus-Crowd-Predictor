@@ -1,307 +1,243 @@
-# 🏋️ Campus Gym Occupancy Forecaster
+# CampusPulse — Campus Crowd Prediction
 
 <div align="center">
 
-**An End-to-End Predictive Intelligence System & Interactive Operations Dashboard**  
-*Built for the **AWS Student Builder Group — VIT Vellore** Milestone Task*
+**Full-Stack Multi-Location Campus Occupancy Predictor**  
+*Built for the **AWS Student Builder Group — VIT Vellore***
 
 [![GitHub Repository](https://img.shields.io/badge/Repository-Karan--b01%2FCampus--Crowd--Predictor-181717?style=flat-square&logo=github)](https://github.com/Karan-b01/Campus-Crowd-Predictor)
-[![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit App](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Python Version](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React%20%2B%20Vite-Frontend-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.5%2B-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Code Style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-000000?style=flat-square&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
-[![Test Suite](https://img.shields.io/badge/Tests-54%2F54%20Passing-10B981?style=flat-square&logo=pytest&logoColor=white)](https://pytest.org/)
-[![Institution](https://img.shields.io/badge/AWS%20Student%20Builder%20Group-VIT%20Vellore-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)](https://vit.ac.in/)
+[![Test Suite](https://img.shields.io/badge/Tests-66%20Passing-10B981?style=flat-square&logo=pytest&logoColor=white)](https://pytest.org/)
 
 </div>
 
 ---
 
-## 📌 Project Overview
+## Overview
 
-University sports complexes and campus fitness centers experience extreme variance in daily visitor flow: severe congestion during evening post-lecture rush hours, long wait times for specialized strength equipment (squat racks and bench presses), and under-utilization during morning and midday lulls.
+Students often walk across campus to the **Gym**, **Library**, or **Canteen** only to run into peak queues and full equipment, desks, or tables. **CampusPulse** predicts expected occupancy from advance calendar and weather inputs so students can pick quieter windows before heading out.
 
-This project implements an **end-to-end Machine Learning forecasting platform and decision-support web application** that predicts gym occupancy in 10-minute increments. Developed under the **AWS Student Builder Group at VIT Vellore**, the system enforces strict chronological data hygiene to eliminate future-to-past temporal leakage, engineering harmonic calendar coordinates and training regularized tree ensembles with calibrated empirical prediction intervals.
+The project pairs:
+- A **leakage-free Python ML pipeline** (`src/`) using strict chronological splits and scikit-learn `Pipeline`s.
+- A **FastAPI backend** (`api/main.py`) serving predictions, comparisons, insights, and evaluation diagnostics—plus the compiled React frontend from a single port (`8000`).
+- A custom **React + Vite web app** (`web/`) styled in a warm neo-brutalist editorial design system (`#f7f0e2` cream, `#1d2b36` slate-navy borders & hard offset shadows, sage `#b8d0be` = **Low**, sand `#f1d690` = **Medium**, peach `#eeae94` = **High** — always pairing color with the word).
+- A **one-time animated intro curtain** featuring an original stylized cloud + smile nod, rising crowd bars, and `AWS VIT Vellore` badge (replayable anytime from the sidebar).
 
-### Core Objectives
-- **Temporal Integrity:** Replace random cross-validation with an expanding-window chronological validation scheme (70% train / 15% validation / 15% single-blind holdout test).
-- **Leakage-Safe Feature Engineering:** Transform raw calendar and temperature data into continuous harmonic cycles ($\sin/\cos$), time-of-day interaction buckets, and academic calendar session phases.
-- **Actionable Decision Support:** Deliver an interactive SaaS-grade Streamlit application providing real-time visit recommendations, 24-hour continuous demand curves with uncertainty bands, 7-day planning heatmaps, and SHAP explainability drivers.
-
----
-
-## 🖥️ Application Showcase
-
-The accompanying dashboard is built with a cohesive design system (**Deep Navy `#0F172A`**, **Teal Accent `#0D9488`**, and WCAG AA-compliant crowd level indicators) that automatically adapts to desktop and mobile viewports.
-
-### 1. Live Forecast & Visit Advisor
-Interactive point-in-time forecasting displaying live occupancy estimates, operational capacity gauges, and natural-language scheduling guidance.
-
-![Live Forecast Desktop Dashboard](./reports/figures/app_predict_desktop.png)
-
-* **Dynamic KPI Summary:** Displays predicted occupant count, confidence range, and color-coded status badges:
-  * 🟢 **Low** ($\le 21$ people): Ample open equipment; quiet training environment.
-  * 🟡 **Medium** ($22 - 43$ people): Normal operational traffic; moderate station turnover.
-  * 🔴 **High** ($> 43$ people): Peak capacity rush; wait times expected for popular equipment.
-* **Peak Utilization Gauge:** Real-time indicator measuring predicted traffic against the facility's observed typical peak ($55$ people).
-* **24-Hour Continuous Timeline:** Full-day curve with calibrated 80% out-of-fold empirical uncertainty intervals, threshold guides, and an automated **⭐ Quietest Window** highlight ($6:00\text{ AM} - 7:20\text{ AM}$).
-* **Explainability Drivers:** Real-time sensitivity analysis quantifying the marginal impact of time-of-day, semester status, day of week, and temperature relative to global SHAP importance rankings.
+> **Legacy Streamlit dashboard:** The earlier single-location Streamlit dashboard (`app/` and `.streamlit/`) is still kept in the repo and runs with `make app`.
 
 ---
 
-### 2. Weekly Workout Planner
-A 24-hour $\times$ 7-day crowd density matrix allowing students and facility managers to spot low-density workout slots across the full calendar week at a glance.
+## Data Provenance (Real vs. Simulated)
 
-![Weekly Workout Planner Heatmap](./reports/figures/app_planner_desktop.png)
+| Location | Source | Rows & Cadence | Notes |
+| --- | --- | --- | --- |
+| **Gym** | **Real** — OpenML ID 43752 (*Crowdedness at the Campus Gym*) | **62,184** (~10-min readings, Aug 2015 – Mar 2017) | Raw file in `data/raw/` (read-only, untouched) |
+| **Library** | **Simulated** — `data/simulated/library_simulated.csv` | **11,637** (hourly, same calendar timeline) | Study plateaus, evening exam pushes, cold-weather indoor boost |
+| **Canteen** | **Simulated** — `data/simulated/canteen_simulated.csv` | **11,637** (hourly, same calendar timeline) | Breakfast, lunch peak, afternoon tea, and dinner meal spikes |
 
-* **Hourly Matrix:** Heatmap density visualization across Monday through Sunday.
-* **Curated Time Windows:** Scheduled recommendations for *Early Bird* ($6:00 - 9:00\text{ AM}$), *Midday Lull* ($1:30 - 3:30\text{ PM}$), and *Late Night* ($9:30 - 11:00\text{ PM}$) lifting sessions.
-
----
-
-### 3. Exploratory Data Insights & Operational Patterns
-Interactive Plotly visualizations synthesizing historical patterns across 62,184 facility observations over 19 months.
-
-![Historical Exploratory Data Analysis Insights](./reports/figures/app_insights_desktop.png)
-
-* **Diurnal Dynamics:** Bimodal weekday curve surging to a primary peak at **6:00 PM** (mean $52.0$ people) versus weekend volume peaking earlier at **5:00 PM** (mean $39.3$ people).
-* **Weekly Cadence:** Tuesdays and Wednesdays record peak weekly density; attendance declines on Friday afternoons, with Sundays being the quietest day overall.
-* **Academic Multiplier:** Active semester sessions nearly **double** average facility attendance ($34.5$ vs. $18.5$ people), identifying the academic calendar as the primary macro-level context driver.
-* **Thermal Association:** Moderate positive correlation ($r = 0.373$) with ambient temperature; cold winter spells suppress visits while mild temperatures sustain steady foot traffic.
+Only the **Gym** dataset is real sensor data. **Library** and **Canteen** are deterministic (`RANDOM_SEED = 42`) simulations generated by `src/simulate.py` and explicitly labeled **Simulated** across API JSON (`is_simulated: true`), UI badges, Model Performance notes, and the About page.
 
 ---
 
-### 4. Model Architecture & Methodological Transparency
-Transparent system documentation detailing split boundaries, loss functions, test scorecards, and model governance limitations.
+## Web App Pages (7 Pages + Global Controls)
 
-![Model Architecture and Methodology](./reports/figures/app_about_desktop.png)
+Every page shares persistent sidebar controls: **Location**, **Date**, **Time**, **Temperature (°F)**, **Semester status**, and **Holiday** (auto-detected from fixed and recurring US holidays, always editable).
 
----
-
-### 5. Responsive Mobile Viewports
-The interface automatically detects screen geometry, collapsing secondary navigation panels and stacking KPI cards vertically to maintain complete touch responsiveness on mobile devices ($390 \times 844$).
-
-| Live Forecast (Mobile) | Weekly Planner (Mobile) | Model & About (Mobile) |
-|:---:|:---:|:---:|
-| ![Mobile Forecast Preview](./reports/figures/app_predict_mobile.png) | ![Mobile Planner Preview](./reports/figures/app_planner_mobile.png) | ![Mobile About Preview](./reports/figures/app_about_mobile.png) |
+1. **Campus Overview:** Side-by-side cards for Gym, Library, and Canteen showing predicted people, level badge, best time today, real/simulated tag, and the **quietest place** highlighted fairly by `% of typical peak`.
+2. **Live Forecast:** Dark hero banner, 3 colored KPI cards (`Crowd level`, `Predicted crowd`, `Likely range`), 24-hour timeline with empirical **80% prediction band** and selected-time dot, custom spring-animated **SVG arc gauge**, **3 best times today**, practical advice, and sensitivity drivers.
+3. **Weekly Planner:** Color-coded 24×7 day-by-hour heatmap, quietest & busiest operating slots, and a **custom slot finder** (with a one-click `Weekdays 4–8 PM` preset).
+4. **Compare:** All three places overlaid on one 24-hour line chart plus interactive **Time Slot A vs. Time Slot B** comparison.
+5. **Insights:** Average crowd by hour (weekday vs. weekend), weekday, month, temperature band, semester effect, and holiday effect—each paired with a one-sentence data-driven explanation.
+6. **Model Performance:** Validation comparison table (Day/Hour Baseline, Linear Regression, Random Forest, Gradient Boosting), held-out test KPIs, actual vs. predicted scatter, MAE by hour, feature importance, and honest evaluation notes.
+7. **About:** Problem statement, data source provenance cards, methodology summary, and limitations.
 
 ---
 
-## 🔬 Engineering & Modeling Architecture
+## Architecture
 
-```
-                       DATA INGESTION & AUDIT
-                 62,184 Records | 11 Raw Attributes
-                                  │
-                                  ▼
-                     CHRONOLOGICAL PARTITIONING
-          ┌───────────────────────┼───────────────────────┐
-          │                       │                       │
-     Train (70%)              Val (15%)               Test (15%)
-    43,528 Records          9,328 Records           9,328 Records
-  Aug 2015 - Nov 2016    Nov 2016 - Jan 2017     Jan 2017 - Mar 2017
-          │                       │                       │
-          ▼                       │                       │
-   FEATURE PIPELINES              │                       │
- 19 Forecast Features             │                       │
- (Harmonics, Buckets)             │                       │
-          │                       │                       │
-          ▼                       ▼                       │
-    MODEL ZOO SELECTION & OPTUNA HYPERPARAMETER TUNING     │
-  9 Regressors Evaluated | Expanding-Window Chrono CV     │
-          │                                               │
-          ▼                                               │
-   FINAL RETRAINING (Train + Val)                         │
-  Tuned RandomForestRegressor (n=183, depth=8)            │
-          │                                               │
-          └───────────────────────┬───────────────────────┘
-                                  │
-                                  ▼
-                     SINGLE-BLIND HELD-OUT TEST
-                   MAE: 11.98  |  RMSE: 16.65
-                                  │
-                                  ▼
-                   STREAMLIT PRODUCTION DASHBOARD
-                 app/app.py (Cached Inference Engine)
+```text
+data/raw/Campus_gym.arff (real)        data/simulated/*.csv (simulated)
+            │                                       │
+            └──────────────────┬────────────────────┘
+                               ▼
+              src/data.py & src/features.py
+        (19 leakage-free Forecast features, 70/15/15 split)
+                               ▼
+          src/models.py, scripts/*, src/simulate.py
+        (Baseline, Linear, Random Forest, Gradient Boosting)
+                               ▼
+              models/*.joblib & *.json
+                               ▼
+               api/main.py (FastAPI REST + SPA server)
+                               ▼
+            web/ (React + Vite — 7 pages + intro curtain)
 ```
 
-### 1. Leakage-Free Chronological Partitions
-Time-series forecasting models must not be evaluated using standard randomized $k$-fold cross-validation, which permits future observations to predict the past. This project enforces a strict chronological split:
+---
 
-| Partition | Date Range | Row Count | Purpose | Target Exposure |
-|---|---|---:|---|---|
-| **Training** | Aug 15, 2015 – Nov 18, 2016 | 43,528 | Feature fitting, pipeline training, CV tuning | Full training exposure |
-| **Validation** | Nov 18, 2016 – Jan 18, 2017 | 9,328 | Model family selection, error diagnosis, SHAP | Unblinded for tuning only |
-| **Held-Out Test** | Jan 18, 2017 – Mar 19, 2017 | 9,328 | Final generalizability assessment | Evaluated **exactly once** |
+## Honest Model Results
 
-### 2. Mathematical Feature Transformations
-The primary operational scenario (**Scenario A: Forecast**) relies strictly on features known prior to facility visit time (calendar and weather forecasts):
+All models use strict **chronological splits (70% train / 15% validation / 15% test)**—never random K-fold—and the test set is evaluated **once** after all model choices are locked.
 
-* **Diurnal Harmonic Cycle:** Captures 24-hour circular periodicity without abrupt artificial boundaries between 23:59 and 00:00:
-  $$\text{hour\_sin} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{hour\_cos} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)$$
-* **Weekly Harmonic Cycle:** Encodes weekend transition routines:
-  $$\text{dow\_sin} = \sin\left(\frac{2\pi \cdot \text{dow}}{7}\right), \quad \text{dow\_cos} = \cos\left(\frac{2\pi \cdot \text{dow}}{7}\right)$$
-* **Granular Cadence:** Continuous minutes since midnight:
-  $$\text{minutes\_since\_midnight} = \frac{\text{timestamp}}{60}$$
-* **Interaction Regimes:** Segmented time buckets (`early_morning`, `morning`, `midday`, `afternoon`, `evening`, `night`) combined with academic calendar states (`start_of_semester`, `during_semester`, `outside_semester`).
+### Gym Chronological Split (Real OpenML 43752)
 
-### 3. Forecast vs. Nowcast Benchmark
-To assess the performance ceiling of sensor-equipped infrastructure, we trained a real-time **Nowcast** benchmark incorporating short-term lag readings ($10\text{m}$, $30\text{m}$, $60\text{m}$), historical lags ($1\text{d}$, $1\text{w}$), and rolling exponential statistics:
+| Partition | Rows | First Timestamp (UTC) | Last Timestamp (UTC) |
+| --- | ---: | --- | --- |
+| **Train** | 43,528 | `2015-08-15 00:00:11` | `2016-09-11 02:26:48` |
+| **Validation** | 9,328 | `2016-09-11 02:36:51` | `2016-11-18 03:47:16` |
+| **Test** | 9,328 | `2016-11-18 03:57:22` | `2017-03-19 02:22:51` |
 
-| Operational Regime | Feature Inputs | Validation MAE | Validation $R^2$ | Primary Application |
-|---|---|---:|---:|---|
-| **Scenario A: Forecast** *(App Engine)* | Calendar, Clock Time, Weather Forecast | **17.28 people** | **-0.974** | Advance scheduling & student planning |
-| **Scenario B: Nowcast** | Clock Time + Real-time Sensor Lags | **3.47 people** | **+0.901** | Live turnstile tracking & digital signage |
+### Summary Across All 3 Locations
 
-> **Finding:** Live sensor lags reduce prediction error by **80.1%** ($17.28 \to 3.47\text{ MAE}$). However, for students scheduling workouts days in advance, lag features are unavailable—making calendar forecasting the critical decision tool.
+| Location | Data | Selected Model | Val MAE *(vs. Day/Hour Baseline)* | Final Test MAE | Test RMSE | Test R² | Test SMAPE |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Gym** | **Real** | Tuned Random Forest | **17.284** *(baseline: 7.901)* | **11.982** | 16.649 | **-0.356** | 93.00% |
+| **Library** | **Simulated** | Gradient Boosting | **5.506** *(baseline: 12.349)* | **5.799** | 8.888 | **0.971** | 33.68% |
+| **Canteen** | **Simulated** | Gradient Boosting | **4.690** *(baseline: 11.339)* | **4.748** | 7.694 | **0.963** | 51.86% |
 
-### 4. Final Blinded Test Performance
-Following parameter freezing and model selection on validation folds, the final pipeline was retrained on combined training and validation data and scored against the held-out test partition:
+### Key Honest Takeaways
+- **Real Gym negative R²:** In the real dataset, evening attendance (7–9 PM) dropped sharply in later months (~11–14 people lower on average). A calendar-only **Forecast** model cannot observe that shift, so it overpredicts evenings and does not beat the train-only `(day_of_week, hour)` baseline on validation (`17.284` vs `7.901` MAE).
+- **Live sensor upper bound (Scenario B — Nowcast):** Adding recent crowd lags (`10m/30m/60m/1d/1w` + rolling means) drops Gym `HistGradientBoosting Poisson` validation MAE from `17.459` to **`3.470`** (**80.1% lower error**, validation **R² = `0.901`**). The app uses Scenario A (**Forecast**) because future dates have no live sensor counts yet.
+- **Simulated R² caveat:** Library (`0.971`) and Canteen (`0.963`) scores are high **because they are simulated** from smooth schedule curves plus noise, not because real human crowds are that predictable.
+- **Empirical 80% bands:** The API reads `models/prediction_interval.json["80_percent_interval"]` (10th–90th out-of-fold residual quantiles: `-25.24` to `+4.40` for Gym; validation coverage `72.3%`, mean width `23.2` people).
 
-| Metric | Held-Out Test Result | Interpretation |
-|---|---:|---|
-| **Mean Absolute Error (MAE)** | **11.9816** | Average error is ~36% of the historical mean occupancy |
-| **Root Mean Squared Error (RMSE)** | **16.6492** | Penalizes severe peak estimation discrepancies |
-| **Coefficient of Determination ($R^2$)** | **-0.3563** | Reflects late-period macroeconomic evening attendance shifts |
-| **Symmetric MAPE (SMAPE)** | **93.0045%** | Symmetric relative percentage error across low and high counts |
+### Location-Specific Crowd Levels (Training-Set Terciles)
+
+| Location | Low | Medium | High | Typical Peak |
+| --- | --- | --- | --- | ---: |
+| **Gym** (real) | ≤ 21 | 22 – 43 | > 43 | ~55 |
+| **Library** (sim) | ≤ 11 | 12 – 55 | > 55 | ~138 |
+| **Canteen** (sim) | ≤ 5 | 6 – 47 | > 47 | ~120 |
 
 ---
 
-## 📂 Repository Layout
+## Repository Structure
 
-```
+```text
 campus-crowd-prediction/
-├── .streamlit/
-│   └── config.toml                  # Streamlit UI theme, palette, and server binding
-├── app/
-│   ├── app.py                       # Main application entry point & query param router
-│   ├── main.py                      # Production execution runner
-│   ├── utils.py                     # Cached model loaders, batch inference & math helpers
-│   ├── assets/
-│   │   └── styles.css               # Design system, KPI cards, badges & responsive CSS
-│   └── components/
-│       ├── kpi_cards.py             # Hero KPI metrics
-│       ├── gauge.py                 # Plotly peak capacity semicircular gauge
-│       ├── charts.py                # 24-hour line chart with uncertainty band & weekly heatmap
-│       ├── drivers.py               # Local factor sensitivity & global SHAP bar chart
-│       └── eda_charts.py            # Interactive EDA figures
-├── data/
-│   ├── raw/
-│   │   └── Campus_gym.arff          # 62,184 raw sensor observations
-│   └── processed/                   # Cached feature sets
-├── models/
-│   ├── best_tuned_forecast_pipeline.joblib   # Serialized production pipeline (6.0 MB)
-│   ├── best_tuned_forecast_metadata.json     # Hyperparameters, test metrics & thresholds
-│   ├── prediction_interval.json              # Empirical out-of-fold residual quantiles
-│   └── validation_shap_importance.csv        # SHAP feature attribution rankings
-├── notebooks/
-│   ├── 01_eda.ipynb                 # Comprehensive exploratory data analysis
-│   └── 02_evaluation.ipynb          # Error analysis, calibration & SHAP explanations
-├── reports/
-│   ├── figures/                     # Verified application screenshots and diagnostics
-│   ├── evaluation_summary.md        # Validation error analysis and subgroup slices
-│   └── final_test_results.md        # Single-blind holdout evaluation log
-├── scripts/
-│   ├── train_models.py              # Baseline model zoo training script
-│   ├── tune_models.py               # Chronological Optuna hyperparameter optimization
-│   ├── evaluate_final_model.py      # Final test scoring and interpretability artifact builder
-│   └── capture_screenshots.py       # Automated Edge CDP headless browser verification suite
+├── api/
+│   ├── __init__.py
+│   └── main.py                      # FastAPI REST API + static React SPA server
+├── web/                             # React + Vite 7-page frontend (CampusPulse)
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx, api.js, holidays.js, index.css, main.jsx
+│       ├── components/              # IntroSplash, Sidebar, HeroBanner, KpiCard, ArcGauge, BestTimesCard, LevelBadge
+│       └── pages/                   # CampusOverview, LiveForecast, WeeklyPlanner, Compare, Insights, ModelPerformance, About
 ├── src/
-│   ├── config.py                    # Global paths, constants, and evaluation boundaries
-│   ├── data.py                      # ARFF parser, schema validation & chronological split
-│   ├── features.py                  # Leakage-free cyclical and lag feature transformers
-│   ├── models.py                    # Model zoo specifications & predict() interface
-│   ├── evaluate.py                  # Expanding-window cross-validation engine
-│   └── interpretability.py          # Permutation importance and SHAP summary extractors
-├── tests/
-│   ├── test_app.py                  # Dashboard utility, prediction API, and smoke tests
-│   ├── test_data.py                 # Schema assertions and datetime consistency tests
-│   ├── test_features.py             # Feature pipeline unit tests
-│   ├── test_models.py               # Pipeline construction and inference tests
-│   └── test_prediction_api.py       # Standalone predict() interface tests
-├── Makefile                         # Unified automation commands (lint, test, app)
-├── pyproject.toml                   # Ruff and Pytest tooling configurations
-├── requirements.txt                 # Pinned dependencies
-└── README.md                        # Documentation
+│   ├── config.py, utils.py, audit.py
+│   ├── data.py                      # Raw ARFF/CSV loading, validation, chronological split
+│   ├── features.py                  # Leakage-free Forecast & Nowcast pipelines
+│   ├── models.py, evaluate.py, interpretability.py
+│   └── simulate.py                  # Simulated Library & Canteen generator + trainer
+├── data/
+│   ├── raw/                         # Real OpenML Gym dataset (read-only, ignored)
+│   ├── processed/
+│   └── simulated/                   # library_simulated.csv, canteen_simulated.csv
+├── models/
+│   ├── best_tuned_forecast_pipeline.joblib
+│   ├── best_tuned_forecast_metadata.json
+│   ├── prediction_interval.json
+│   ├── validation_shap_importance.csv
+│   ├── library_best_pipeline.joblib
+│   ├── canteen_best_pipeline.joblib
+│   └── multi_location_metrics.json
+├── reports/                         # Evaluation markdown summaries, CSVs & 200 dpi figures
+├── notebooks/                       # 01_eda.ipynb, 02_evaluation.ipynb
+├── scripts/                         # train_models.py, tune_models.py, evaluate_final_model.py, capture_screenshots.py
+├── app/                             # Legacy Streamlit dashboard (optional)
+├── tests/                           # 66 pytest unit, leakage, app & FastAPI endpoint tests
+├── Makefile                         # Unified commands
+├── pyproject.toml                   # Ruff & pytest configuration
+└── requirements.txt
 ```
 
 ---
 
-## 🚀 Execution & Verification
+## Quick Start
 
-### 1. Environment Setup
+### 1. Setup
 ```bash
-# Clone repository
 git clone https://github.com/Karan-b01/Campus-Crowd-Predictor.git
 cd Campus-Crowd-Predictor
 
-# Initialize virtual environment
+# Create and activate virtual environment
 python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# macOS / Linux:        source .venv/bin/activate
 
-# Activate environment
-# On Windows (PowerShell):
-.venv\Scripts\Activate.ps1
-# On macOS / Linux:
-source .venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Run the Application
+### 2. Build & Run CampusPulse (FastAPI + React)
+```bash
+npm --prefix web install
+npm --prefix web run build
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+Open **http://127.0.0.1:8000** in your browser.
+
+Or use `make`:
+
+| Command | Purpose |
+| --- | --- |
+| `make web-build` | Build the React production bundle (`web/dist/`) |
+| `make web` | Start the FastAPI + React app at `http://127.0.0.1:8000` |
+| `make simulate` | Regenerate simulated Library/Canteen CSVs and retrain models |
+| `make lint` | Run `ruff check` and `ruff format --check` |
+| `make test` | Run all **66** pytest checks |
+| `make app` | Launch the legacy Streamlit dashboard at `http://localhost:8501` |
+
+### 3. Legacy Streamlit Dashboard (Optional)
 ```bash
 streamlit run app/app.py
 ```
-*The web dashboard will open locally at `http://localhost:8501`.*
 
-### 3. Automated Test Suite & Code Quality
-The codebase maintains 100% test coverage across all pipeline modules and dashboard components:
+---
+
+## Quality Checks
 
 ```bash
-# Run all unit and smoke tests (54 passing)
-pytest
-
-# Check code formatting and static analysis (Ruff)
-ruff check src tests scripts app
-ruff format --check src tests scripts app
+ruff check src tests scripts api app
+ruff format --check src tests scripts api
+pytest -q   # 66 passed
 ```
 
 ---
 
-## ☁️ Production Deployment
+## Deployment (Single Container)
 
-### Streamlit Community Cloud
-* **Repository:** `Karan-b01/Campus-Crowd-Predictor`
-* **Branch:** `main`
-* **Entrypoint:** `app/app.py`
-* **Storage Footprint:** The production pipeline artifact ([`models/best_tuned_forecast_pipeline.joblib`](models/best_tuned_forecast_pipeline.joblib)) is optimized to **6.0 MB**, eliminating the need for Git LFS and comfortably fitting within Streamlit Cloud's 1 GB RAM allocation.
-
-### Containerized AWS Deployment (App Runner / ECS Fargate)
-The application is pre-configured for containerized deployment across AWS services:
+You can package the built React frontend and FastAPI server together in one container:
 
 ```dockerfile
+FROM node:22-slim AS web-build
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ .
+RUN npm run build
+
 FROM python:3.11-slim
-
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
 COPY . .
-EXPOSE 8501
-
-HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health || exit 1
-
-ENTRYPOINT ["streamlit", "run", "app/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+COPY --from=web-build /web/dist ./web/dist
+EXPOSE 8000
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 ---
 
-## 🏛️ Project Metadata & Author
+## Author & Attribution
 
 * **Author:** Karan ([@Karan-b01](https://github.com/Karan-b01))
 * **Initiative:** AWS Student Builder Group
 * **Institution:** Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India
-* **Domain:** Applied Machine Learning, Cloud Architecture & Operations Analytics
-* **License:** [MIT License](LICENSE)
+* **Domain:** Applied Machine Learning, Full-Stack Engineering & Operations Analytics
