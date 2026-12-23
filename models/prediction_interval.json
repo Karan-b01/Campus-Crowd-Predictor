@@ -1,0 +1,21 @@
+{
+  "method": "training-only expanding-window out-of-fold residual quantiles",
+  "lower_quantile": 0.05,
+  "upper_quantile": 0.95,
+  "lower_residual": -32.65307173255963,
+  "upper_residual": 9.560243155415918,
+  "residual_count": 36270,
+  "80_percent_interval": {
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "lower_residual": -25.24262268961305,
+    "upper_residual": 4.400741742894099,
+    "residual_count": 36270,
+    "validation_coverage": {
+      "coverage": 0.722770154373928,
+      "mean_width": 23.194060127950955,
+      "covered_rows": 6742,
+      "rows": 9328
+    }
+  }
+}

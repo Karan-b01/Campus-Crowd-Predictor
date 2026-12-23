@@ -1,0 +1,64 @@
+{
+  "model_name": "Random Forest",
+  "scenario": "forecast",
+  "features": [
+    "hour",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "dow_sin",
+    "dow_cos",
+    "month",
+    "month_sin",
+    "month_cos",
+    "minutes_since_midnight",
+    "time_of_day_bucket",
+    "is_rush_hour",
+    "season",
+    "is_weekend",
+    "is_holiday",
+    "is_start_of_semester",
+    "is_during_semester",
+    "semester_phase",
+    "temperature"
+  ],
+  "training_start": "2015-08-15 00:00:11+00:00",
+  "training_end": "2016-11-18 03:47:16+00:00",
+  "training_rows": 52856,
+  "parameters": {
+    "n_estimators": 183,
+    "max_depth": 8,
+    "min_samples_leaf": 7,
+    "max_features": 0.5852620618436457
+  },
+  "library_versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "test_metrics": {
+    "MAE": 11.98160629927998,
+    "RMSE": 16.64916014414213,
+    "R2": -0.356305596292092,
+    "SMAPE": 93.00453006669157
+  },
+  "prediction_interval_artifact": "prediction_interval.json",
+  "crowd_levels": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "method": "training target terciles",
+    "quantiles": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "low_max": 21.0,
+    "medium_max": 43.0
+  }
+}
