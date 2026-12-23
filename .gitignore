@@ -4,6 +4,7 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+pytest-cache-files-*/
 .ruff_cache/
 .coverage
 htmlcov/
@@ -17,5 +18,15 @@ data/processed/*
 !data/processed/.gitkeep
 models/*
 !models/.gitkeep
+!models/best_tuned_forecast_pipeline.joblib
+!models/best_tuned_forecast_metadata.json
+!models/prediction_interval.json
+!models/validation_shap_importance.csv
+!models/library_best_pipeline.joblib
+!models/canteen_best_pipeline.joblib
+!models/multi_location_metrics.json
 reports/figures/*
 !reports/figures/.gitkeep
+!reports/figures/*.png
+web/node_modules/
+web/dist/
